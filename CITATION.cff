@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite the archived software release and its SoftwareX article after publication."
 title: "PorousLTNE"
-version: 0.2.0
+version: 0.2.1-rc1
 type: software
+license: MIT
 abstract: "A MATLAB package for coupled transport and reactive heating in one-dimensional porous beds."
 authors:
   - family-names: Garbowski

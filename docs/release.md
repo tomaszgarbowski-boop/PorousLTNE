@@ -1,42 +1,31 @@
-# Submission fields requiring author completion
+# Publish the MATLAB-verified candidate
 
-The implementation and manuscript are separate from the application paper
-prepared for Computers and Electronics in Agriculture. Cite and disclose
-that companion work with its actual submission/publication status; do not
-describe the same numerical experiment as an independent empirical study.
+The documented execution used version 0.2.1-rc1. All .m source files in this
+package are byte-identical to that tested candidate; documentation was updated.
 
-Before submitting to SoftwareX:
+1. Review the final source and numerical evidence with both authors.
+2. Upload the CONTENTS of the PorousLTNE directory to the root of the existing
+   repository, preserving src/+plt, tests, examples and docs. Include README.md,
+   Licence.txt, CITATION.cff, CHANGELOG.md and SHA256SUMS.txt. Do not upload the
+   wrapper directory as an extra nested PorousLTNE folder.
+3. Remove obsolete tracked source/tests that are absent from this package only
+   after reviewing them. In particular do not leave old cross-language fixtures
+   active beside this MATLAB-only distribution. Preserve repository administration
+   files and unrelated author work. Prior commits and the v0.2.0 tag remain intact.
+4. Commit the update, then create a NEW tag v0.2.1-rc1 at that exact commit.
+   The rc designation is retained because it is the actual tested code version.
+   Mark the GitHub release as a pre-release; do not overwrite v0.2.0.
+5. Attach the source ZIP, MATLAB_evidence ZIP and their SHA256SUMS_RELEASE.txt.
+   Add every asset before publishing if immutable releases are enabled.
+6. Record the published release URL, full 40-character commit SHA and source ZIP
+   checksum in manuscript metadata C1/C2. Link documentation at that tag in C7.
+   The automatically generated GitHub source ZIP is a different archive and has
+   a different checksum from the manually attached source ZIP.
+7. Preserve the published tag. Future changes require a new version/tag. If a
+   stable v0.2.1 is desired later, update metadata consistently and verify that
+   release; do not merely rename this archive and claim a different tested version.
 
-1. Run `startup_porousltne; test_porousltne;` in licensed MATLAB and retain
-   `ver`, the operating system, test report, and example outputs. Octave
-   execution establishes a compatibility check only.
-2. Approve a code license and the correct copyright holder. The proposed
-   MIT wording in `Licence.txt` is not a claim of an authorized public release.
-3. Publish the approved source, documentation, tests and supporting fixtures
-   in a public GitHub repository. Create a fixed tag, preferably archive it
-   with a DOI, and replace the metadata-table release URL in the manuscript.
-4. Confirm the actual CRediT contributions of Tomasz Garbowski and Dawid
-   Karasiewicz. The author order and shared affiliation have been supplied;
-   individual contribution roles must not be inferred from author order.
-5. Confirm funding and competing-interest declarations for this software
-   work. The companion FEMAT study names NCBR project FENG.01.01-IP.02-0359/24;
-   this funding cannot automatically be extended to every new output.
-6. Review the manuscript and the disclosure of AI assistance for text and
-   code preparation. The authors retain responsibility for the final work.
-
-The manuscript follows the five sections and C1–C8 metadata table in the
-SoftwareX Original Software Publication template, version 6, March 2026.
-The current template says 4000 words; older guide snapshots say 3000.
-The revised manuscript stays below 4000 including abstract, captions and the code appendix.
-Six figures are used, matching the maximum in the template. The code appendix
-contains exact editable listings of the core, Jacobian and user-kinetics example.
-The full runnable archive remains necessary and must also be publicly released.
-
-Official starting points (checked 10 November 2026):
-https://www.sciencedirect.com/journal/softwarex/publish/guide-for-authors
-https://www.elsevier.com/researcher/author/tools-and-resources/research-elements-journals
-The official template URL is:
-https://legacyfileshare.elsevier.com/promis_misc/softwarex-osp-template.docx
-The template used here is an unchanged publicly mirrored copy of that file
-in yongyin-leon/CubeScope, docs/softwarex-template/softwarex-osp-template.docx.
-The official download host was unavailable in this preparation environment.
+The evidence asset contains original author-produced MATLAB files. Its complete
+report embeds the tested runtime, hardware and parameters. The manuscript and
+reviewer-response Word files are supplied separately and are not release assets.
+A public release has not been created automatically by preparing this package.

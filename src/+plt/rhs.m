@@ -1,6 +1,6 @@
 function [dy,localRates] = rhs(~,y,c,p)
 %RHS Five field blocks plus seven integrated boundary/source diagnostics.
-% Conservative gas/wet-solid enthalpy, including transported water enthalpy.
+% Conservative gas/wet-matrix enthalpy, including transported water enthalpy.
 s=plt.stateProperties(y,c,p);n=p.N;dz=p.L/n;
 Tf=[c(1);s.Tg];hv=p.Lv0+p.cv*Tf;
 Fva=s.gda*[s.vin/s.din;s.rv./s.rd];

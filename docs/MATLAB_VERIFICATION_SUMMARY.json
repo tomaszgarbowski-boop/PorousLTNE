@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "version": "0.2.1-rc1",
+  "matlabVersion": "24.1.0.3050227 (R2024a) Update 8",
+  "matlabRelease": "2024a",
+  "computer": "PCWIN64",
+  "hardware": {
+    "os": "Microsoft Windows 11 Home",
+    "cpu": "Intel(R) Core(TM) Ultra 9 185H",
+    "ramGB": 32
+  },
+  "started": "20261204T185313",
+  "finished": "20261204T185401",
+  "regression_groups_passed": 18,
+  "tested_manifest_files": 48,
+  "source_m_files_unchanged_since_execution": true,
+  "threading_and_background_load": "not recorded",
+  "repository_maintenance": "Confirmed by Tomasz Garbowski, 2026-12-04"
+}

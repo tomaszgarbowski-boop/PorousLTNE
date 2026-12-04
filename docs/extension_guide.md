@@ -134,9 +134,9 @@ retaining its sensible heat-transfer coefficient.
 Run `test_porousltne(false)` after editing a law. It covers input contracts,
 local balances, restart continuity, callbacks, export and the sparse
 Jacobian. `run_benchmarks` exercises exact diffusion, advection and reaction
-limits. `run_mesh_cost_study(3)` reproduces the reported mesh/cost comparison
+limits. `run_mesh_cost_study(3)` generates the mesh/cost comparison
 and is intentionally longer. `test_porousltne(true)` additionally checks
-compatibility with the retained independent compost Python fixtures.
+same-grid tolerance refinement on four compost grids.
 
 For a new material, repeat a mesh and tolerance study, inspect local water
 and oxygen values, and check energy/water residuals. A small residual means
@@ -152,4 +152,4 @@ Callback identities are saved as text for portable MAT files. Restore the
 original named function handle explicitly before reusing loaded parameters;
 saved text is never evaluated automatically. Retain the callback source,
 software version, runtime, tolerance settings and actual parameter values
-with published results. No Python installation is needed for MATLAB runs.
+with published results. Only base MATLAB is required.

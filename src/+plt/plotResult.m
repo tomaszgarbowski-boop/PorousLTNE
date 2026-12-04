@@ -1,6 +1,6 @@
 function h = plotResult(out)
 %PLOTRESULT Standard temperature and water/energy diagnostic plots.
-% Requires a graphics-capable MATLAB or Octave session.
+% Requires a graphics-capable MATLAB session.
 n=out.parameters.N;t=out.t/3600;Ts=out.y(:,n+1:2*n);
 h=figure('Color','w');
 subplot(2,2,1);plot(t,[min(Ts,[],2),mean(Ts,2),max(Ts,[],2)],'LineWidth',1.3);

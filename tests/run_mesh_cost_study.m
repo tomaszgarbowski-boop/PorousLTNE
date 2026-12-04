@@ -1,5 +1,5 @@
 function study = run_mesh_cost_study(repeats,resume)
-%RUN_MESH_COST_STUDY Fixed-tolerance mesh errors and repeated end-to-end CPU costs.
+%RUN_MESH_COST_STUDY Mesh sensitivity and repeated end-to-end wall times.
 % Wall time includes validation, integration and diagnostics; excludes file I/O.
 if nargin<1,repeats=3;end
 if nargin<2,resume=false;end

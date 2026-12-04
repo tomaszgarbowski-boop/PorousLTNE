@@ -39,7 +39,7 @@ if ~(o.stopAtTarget&&~isempty(te))
 else,t=0;Y=y';C=s.controls(1,:);end
 out=struct('t',t,'y',Y,'controls',C,'parameters',p,'schedule',s,'options',o, ...
  'eventTime',te,'eventState',ye,'elapsedSeconds',toc(timer),'initialState',y0, ...
- 'version','0.2.0','runtime',version);
+ 'version','0.2.1-rc1','runtime',version);
 out.metrics=plt.diagnostics(out);
 end
 function [v,stop,direction]=event(~,y,p,o,c)

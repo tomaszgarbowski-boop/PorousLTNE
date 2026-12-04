@@ -20,7 +20,5 @@ for field=0:4
   end
  end
 end
-% Keep a fixed stored pattern for sparse solver backends at uniform states.
-vv(vv==0)=1e-30;
 J=sparse(ri(1:cursor),ci(1:cursor),vv(1:cursor),m,m);
 end

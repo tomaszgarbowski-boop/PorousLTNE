@@ -3,8 +3,14 @@ function s = stateProperties(y,c,p)
 n=p.N;v=reshape(y(1:5*n),n,5);
 s.Tg=v(:,1);s.Ts=v(:,2);s.qv=v(:,3);s.X=v(:,4);s.qo=v(:,5);
 s.eg=p.eps-p.rho_bd*s.X/p.rho_l;eg0=p.eps-p.rho_bd*p.X0/p.rho_l;
+% Fail fast at invalid nonlinear trial states; no projection or clipping.
+assert(isreal(v)&&all(isfinite(v(:)))&&all(s.eg>0.02&s.eg<0.99)&& ...
+ all(s.X>=-1e-12)&&all(s.qv>=-1e-12)&&all(s.qo>=-1e-12)&& ...
+ all(s.Tg>=-0.1&s.Tg<=60.1)&&all(s.Ts>=-0.1&s.Ts<=60.1), ...
+ 'plt:domainTrial','Invalid nonlinear trial state; reduce steps or revise the model.');
 s.rv=s.qv./s.eg;
 s.rd=(p.p-s.rv.*p.Rv.*(s.Tg+273.15))./(p.Rda*(s.Tg+273.15));
+assert(all(s.rd>0),'plt:domainTrial','Nonpositive trial dry-gas density.');
 s.rg=s.rd+s.rv;[s.vin,s.din,s.gda]=plt.inlet(c,p);
 s.u=s.gda./s.rd;s.Y=s.qo./(s.eg.*s.rd);
 s.mu=p.mu0*((s.Tg+273.15)/293.15).^0.7;

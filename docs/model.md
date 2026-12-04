@@ -1,6 +1,6 @@
 # Model and conventions
 
-The bed has length L, cross-sectional area A, total porosity eps and dry-solid
+The bed has length L, cross-sectional area A, total porosity eps and dry-matrix
 bulk density rho_bd. The gas-filled volume fraction is
 `eg = eps - rho_bd*X/rho_l`. The cell state is
 `[Tg, Ts, qv, X, qo]`, with `qv=eg*rv` and `qo=eg*rd*Y`.
@@ -19,7 +19,7 @@ Each finite-volume balance uses `-(F_right-F_left)/dz`. Advection uses the
 upstream value; nonnegative flow is required. Diffusion uses harmonic face
 coefficients. Inlet gas temperature, vapor density and oxygen ratio are
 Dirichlet data with a half-cell diffusive distance. Their outlet diffusive
-flux is zero. Wet-solid conduction and liquid-water diffusion have zero
+flux is zero. Matrix conduction and liquid-water diffusion have zero
 flux at both ends. Piecewise constant controls restart integration without
 resetting states or cumulative quantities.
 
@@ -33,7 +33,7 @@ reaction using Yin; it is not a conservative oxygen model in that mode.
 
 ## Enthalpy convention
 
-Dry gas, dry solid and liquid water have zero sensible enthalpy at 0 Celsius;
+Dry gas, dry matrix and liquid water have zero sensible enthalpy at 0 Celsius;
 water vapor additionally stores Lv0. Per bed volume:
 
 `Eg = (eg*rd*cda + qv*cv)*Tg + qv*Lv0`
@@ -41,10 +41,10 @@ water vapor additionally stores Lv0. Per bed volume:
 `Es = rho_bd*(cd + cl*X)*Ts`
 
 Gas energy includes dry-air and vapor advective enthalpy, vapor diffusive
-enthalpy, and conduction. Wet-solid energy includes conduction and the
+enthalpy, and conduction. Matrix energy includes conduction and the
 enthalpy transported by liquid redistribution. Interphase sensible transfer
 is `hvol*(Tg-Ts)`. Phase mass transfer carries `Sp*(Lv0+cv*Ts)` from gas to
-wet solid, with opposite signs in the two balances. Chain-rule terms from
+matrix, with opposite signs in the two balances. Chain-rule terms from
 changing vapor storage, gas porosity and liquid content are retained when
 the enthalpy equations are converted to temperature rates. The phase-transfer
 terms cancel exactly in the total balance. The latent contribution reported
@@ -58,8 +58,9 @@ the validity of an unrestricted multicomponent reacting-gas model.
 
 The default reaction combines temperature and moisture Gaussian factors with
 `Y/(Ko+Y)` oxygen limitation. Reaction heat is `Ho*R`. Exchange coefficients
-use standard packed-bed Nusselt/Sherwood forms with effective morphology
-corrections. Water activity is one. The saturation pressure is the 1996 Buck
+adapt packed-bed Nusselt/Sherwood forms with effective morphology
+corrections. The implemented Reynolds number uses interstitial speed u/eg;
+this must not be confused with the original correlations' velocity conventions. Water activity is one. The saturation pressure is the 1996 Buck
 form reproduced by NCAR, DOI 10.26023/S2SX-K278. Default coefficients are
 documented reference assumptions, not fitted material properties.
 
@@ -67,9 +68,10 @@ documented reference assumptions, not fitted material properties.
 
 The activation criterion uses sorted cell-center Ts values with explicit
 linear quantile interpolation: position `1+(N-1)*0.05`. The first rising
-crossing of 23 Celsius is found by the ODE event routine. This is a continuous
-surrogate for activation of 95% of the bed, not an exact volume measurement.
-Alternative thresholds and quantiles are simulation options.
+crossing of 23 Celsius is found by the ODE event routine. This is an interpolated
+order statistic of equally weighted cell-centre temperatures, not a geometric
+volume measurement or proof that 95% of the volume exceeds the threshold.
+Alternative thresholds and quantiles are independent simulation options.
 
 Seven extra states integrate external fluxes and sources using the same
 time solver. The total energy residual is final minus initial stored enthalpy
@@ -92,7 +94,7 @@ an extrapolated trajectory as a result. Internal nonlinear trial states are
 not regularized: extreme inputs may cause the stiff solver to fail before
 the event is located. Such a failure requires revising the model or inputs.
 
-## Sparse differentiation (version 0.2.0)
+## Sparse differentiation (version 0.2.1-rc1)
 
 The production solver supplies `plt.jacobian` to `ode15s`. Five field colors
 combined with three spatial colors separate the nearest-neighbour stencil.
@@ -104,9 +106,33 @@ back into transport. The method is standard structural finite differencing,
 not an analytical Jacobian or a new coloring algorithm. An independent
 column-by-column finite-difference test checks the implementation.
 
-`o.useJacobian=false` delegates differentiation to the runtime (while still
-providing its sparsity pattern). The default is true. Runtime implementations
-of internal differentiation can differ; recorded Octave times must not be
-presented as MATLAB performance. Callbacks must remain strictly cell-local.
+`o.useJacobian=false` delegates differentiation to MATLAB while providing the
+structural sparsity pattern. The default is true. Numerical zero derivatives
+remain zero; the structural pattern is available separately from `plt.sparsity`.
+Callbacks must remain strictly cell-local.
 
-A 1e-30 placeholder retains a fixed stored sparse Jacobian pattern at exact zero derivatives for sparse-solver backend compatibility. It does not modify the physical RHS; round-off-scale diagnostic values can therefore appear around zero.
+## Admissibility is detection, not positivity preservation
+
+Every `stateProperties` call, including calls from nonlinear iterations and
+numerical differentiation, checks real finite states, positive dry-gas density,
+gas porosity between 0.02 and 0.99, and storages no smaller than -1e-12 in their
+native units. The internal temperature guard permits -0.1 to 60.1 Celsius;
+accepted stage endpoints must satisfy 0 to 60 Celsius. The guard aborts a run;
+it does not clip, project, reject and retry an individual solver trial, or prove
+nonnegativity. The default evaporation law has no liquid-availability limiter.
+At Y=0 the built-in oxygen sink vanishes, but ode15s is not claimed to preserve
+positivity during its internal iterations. A full drying model requires an
+availability or activity closure and appropriate numerical treatment.
+
+## Approximation diagnostics
+
+`tests/review_diagnostics.m` computes the neglected dry-carrier storage derivative
+Ddot and the sampled ratio integral(abs(Ddot),z)/gda. This is a conservative scale
+for the spatial flux correction needed by a dry-carrier continuity equation,
+not a prediction-error bound. The same routine returns oxygen uptake divided by
+dry-carrier throughput, spatial oxygen histories, heat generation and stored
+matrix enthalpy rates. At zero flow these relative indicators are undefined;
+closed verification tests are assessed with their absolute balances instead.
+For the demonstrations all prescribed flows are positive. Oxygen/product
+bookkeeping scales use CH2O + O2 -> CO2 + H2O only as a stated illustrative
+stoichiometry, not as an implemented multicomponent reaction model.
