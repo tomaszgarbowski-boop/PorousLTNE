@@ -1,18 +1,22 @@
-# Changes in 0.2.1-rc1 (revision candidate)
+# Changelog
 
-- Add a MATLAB-only revision campaign and MATLAB figure generation.
-- Add an independent conserved-enthalpy coupled reference and an LTE limit test.
-- Add carrier-accumulation, oxygen-uptake and stoichiometric-scale diagnostics.
-- Replace legacy external fixtures with MATLAB conservation and tolerance checks.
-- Add guards before constitutive evaluation for invalid nonlinear trial states.
-- Remove tiny artificial entries at mathematically zero Jacobian derivatives.
-- Keep physical fluxes, phase-change energy convention and default kinetics.
-- Document the absence of positivity preservation and full-drying support.
-- Separate mesh sensitivity, exact-limit verification and physical validation.
+## 0.2.0 — 10 November 2026 (author review)
 
-Execution completed in MATLAB R2024a Update 8 on 2026-12-04: 18 groups passed.
-The exact, coupled, Jacobian and LTE checks completed and were inspected.
-Documentation and packaging were updated after the run; all distributed .m
-files remain byte-identical to the tested candidate. The user-local hardware
-wrapper run.m is not distributed because it is not part of the package and
-would shadow MATLAB's built-in run function.
+* Three distinct demonstrations: sensible heating, drying–humidification and oxygen-limited self-heating.
+* Exact diffusion, advection and first-order reaction verification.
+* Repeated mesh/cost study with 160-cell references and full timing records.
+* Sparse 15-color finite-difference Jacobian with fixed stored structure.
+* Explicit material presets, p.user constants, kinetics and water-activity examples.
+* Zero transport/heat coefficients supported for limiting problems.
+* Extended tests, conservation checks and detailed extension guide.
+* Six publication figures and editable source-code appendix in the manuscript.
+* MATLAB execution, approved license and public release remain pending.
+
+## 0.1.0 — 10 November 2026 (author review)
+
+* Modular conservative one-dimensional heat, moisture and oxygen solver.
+* Local reaction and exchange callbacks; piecewise inlet schedules.
+* Explicit quantile events, water/energy diagnostics, MAT/CSV export.
+* Five examples, 13 verification groups and Python reference fixtures.
+* Executed using GNU Octave 7.3.0; MATLAB execution pending.
+* License and public repository release require author completion.
